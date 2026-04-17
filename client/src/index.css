@@ -1,0 +1,317 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800&f[]=satoshi@400,500,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === DESIGN TOKENS: YouTube-inspired palette === */
+/* Primary: YouTube red (#FF0000) softened; dark surfaces like YouTube dark mode */
+
+:root, [data-theme="light"] {
+  /* Surfaces */
+  --color-bg: #f9f9f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f3f3f3;
+  --color-surface-offset: #ebebeb;
+  --color-surface-offset-2: #e0e0e0;
+  --color-surface-dynamic: #d8d8d8;
+  --color-divider: #d0d0d0;
+  --color-border: #c8c8c8;
+
+  /* Text */
+  --color-text: #0f0f0f;
+  --color-text-muted: #606060;
+  --color-text-faint: #b0b0b0;
+  --color-text-inverse: #ffffff;
+
+  /* Primary: YouTube red */
+  --color-primary: #cc0000;
+  --color-primary-hover: #aa0000;
+  --color-primary-active: #880000;
+  --color-primary-highlight: #ffe0e0;
+
+  /* Error */
+  --color-error: #b91c1c;
+  --color-error-hover: #991b1b;
+  --color-error-active: #7f1d1d;
+  --color-error-highlight: #fee2e2;
+
+  /* Warning */
+  --color-warning: #b45309;
+  --color-warning-hover: #92400e;
+  --color-warning-active: #78350f;
+  --color-warning-highlight: #fef3c7;
+
+  /* Success */
+  --color-success: #166534;
+  --color-success-hover: #14532d;
+  --color-success-active: #052e16;
+  --color-success-highlight: #dcfce7;
+
+  /* Radii */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+
+  /* Content widths */
+  --content-narrow: 640px;
+  --content-default: 960px;
+  --content-wide: 1200px;
+  --content-full: 100%;
+
+  /* Fonts */
+  --font-display: 'Cabinet Grotesk', 'Helvetica Neue', sans-serif;
+  --font-body: 'Satoshi', 'Inter', sans-serif;
+
+  /* Type scale */
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+}
+
+[data-theme="dark"] {
+  --color-bg: #0f0f0f;
+  --color-surface: #1a1a1a;
+  --color-surface-2: #212121;
+  --color-surface-offset: #282828;
+  --color-surface-offset-2: #303030;
+  --color-surface-dynamic: #383838;
+  --color-divider: #3d3d3d;
+  --color-border: #4a4a4a;
+
+  --color-text: #f1f1f1;
+  --color-text-muted: #aaaaaa;
+  --color-text-faint: #717171;
+  --color-text-inverse: #0f0f0f;
+
+  --color-primary: #ff4040;
+  --color-primary-hover: #ff6060;
+  --color-primary-active: #ff8080;
+  --color-primary-highlight: #3d1414;
+
+  --color-error: #ef4444;
+  --color-error-hover: #dc2626;
+  --color-error-active: #b91c1c;
+  --color-error-highlight: #4a1515;
+
+  --color-warning: #f59e0b;
+  --color-warning-hover: #d97706;
+  --color-warning-active: #b45309;
+  --color-warning-highlight: #3d2500;
+
+  --color-success: #22c55e;
+  --color-success-hover: #16a34a;
+  --color-success-active: #15803d;
+  --color-success-highlight: #0c2e1a;
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-bg: #0f0f0f;
+    --color-surface: #1a1a1a;
+    --color-surface-2: #212121;
+    --color-surface-offset: #282828;
+    --color-surface-offset-2: #303030;
+    --color-surface-dynamic: #383838;
+    --color-divider: #3d3d3d;
+    --color-border: #4a4a4a;
+    --color-text: #f1f1f1;
+    --color-text-muted: #aaaaaa;
+    --color-text-faint: #717171;
+    --color-text-inverse: #0f0f0f;
+    --color-primary: #ff4040;
+    --color-primary-hover: #ff6060;
+    --color-primary-active: #ff8080;
+    --color-primary-highlight: #3d1414;
+    --color-error: #ef4444;
+    --color-error-hover: #dc2626;
+    --color-error-active: #b91c1c;
+    --color-error-highlight: #4a1515;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 32px rgba(0,0,0,0.6);
+  }
+}
+
+/* === BASE RESET === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-16);
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.6;
+  font-family: var(--font-body, sans-serif);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input, button, textarea, select {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+  line-height: 1.15;
+}
+
+p, li, figcaption {
+  text-wrap: pretty;
+  max-width: 72ch;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+a, button, [role="button"], input, textarea, select {
+  transition: color var(--transition-interactive), background var(--transition-interactive), border-color var(--transition-interactive), box-shadow var(--transition-interactive);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: var(--color-primary-highlight);
+  color: var(--color-text);
+}
+
+/* === Tailwind shadcn HSL bridge === */
+/* These map to Tailwind color utilities used by shadcn components */
+
+:root, [data-theme="light"] {
+  --background: 0 0% 98%;
+  --foreground: 0 0% 6%;
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 6%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 6%;
+  --primary: 0 100% 40%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 94%;
+  --secondary-foreground: 0 0% 6%;
+  --muted: 0 0% 94%;
+  --muted-foreground: 0 0% 38%;
+  --accent: 0 0% 94%;
+  --accent-foreground: 0 0% 6%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 78%;
+  --input: 0 0% 78%;
+  --ring: 0 100% 40%;
+  --radius: 0.5rem;
+}
+
+[data-theme="dark"] {
+  --background: 0 0% 6%;
+  --foreground: 0 0% 95%;
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 95%;
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 95%;
+  --primary: 0 100% 62%;
+  --primary-foreground: 0 0% 6%;
+  --secondary: 0 0% 16%;
+  --secondary-foreground: 0 0% 95%;
+  --muted: 0 0% 16%;
+  --muted-foreground: 0 0% 67%;
+  --accent: 0 0% 16%;
+  --accent-foreground: 0 0% 95%;
+  --destructive: 0 62% 55%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 0 0% 29%;
+  --input: 0 0% 29%;
+  --ring: 0 100% 62%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: 0 0% 6%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 0 100% 62%;
+    --primary-foreground: 0 0% 6%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 95%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 67%;
+    --accent: 0 0% 16%;
+    --accent-foreground: 0 0% 95%;
+    --destructive: 0 62% 55%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 29%;
+    --input: 0 0% 29%;
+    --ring: 0 100% 62%;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
